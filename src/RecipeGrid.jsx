@@ -12,19 +12,14 @@ export default function RecipeGrid({ recipes, onSelect }) {
             onClick={() => onSelect(recipe.id)}
             style={{ animationDelay: `${i * 0.07}s` }}
           >
-            <div className={styles.imageWrap}>
-              {recipe.image ? (
-                <img src={recipe.image} alt={recipe.title} className={styles.image} />
-              ) : (
-                <div className={styles.noImage}>No image</div>
-              )}
-              <div className={styles.overlay}>
-                <span className={styles.viewBtn}>View Recipe</span>
-              </div>
-            </div>
-            <div className={styles.info}>
-              <span className={styles.index}>{String(i + 1).padStart(2, '0')}</span>
-              <span className={styles.title}>{recipe.title}</span>
+            {recipe.image ? (
+              <img src={recipe.image} alt={recipe.title} className={styles.image} />
+            ) : (
+              <div className={styles.noImage}>No image</div>
+            )}
+            <div className={styles.overlay}>
+              <span className={styles.overlayTitle}>{recipe.title}</span>
+              <span className={styles.viewBtn}>View Recipe</span>
             </div>
           </button>
         ))}
