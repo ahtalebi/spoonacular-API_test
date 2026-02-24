@@ -1,2 +1,11 @@
-.venv
-.env
+# Python
+backend/venv/
+backend/.env
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+dist/
+.DS_Store
